@@ -88,6 +88,7 @@ Lustra registers converters for common PostgreSQL-backed Crystal types:
 | Crystal | PostgreSQL |
 | :--- | :--- |
 | `String` | `text`, `varchar`, and other textual columns |
+| `Bytes` | [`bytea`](../../additional-and-advanced-features/bytea.md) |
 | `Bool` | `boolean` |
 | `Int8`, `Int16`, `Int32`, `Int64` | integer columns |
 | `UInt8`, `UInt16`, `UInt32`, `UInt64` | integer-compatible columns |

@@ -71,6 +71,9 @@ admins.to_sql # active admins
 
 Queries can be duplicated before or after attaching generated `with_*` eager-loading helpers. Each copy has an independent hook list and association cache; eager loading uses that copy's filters.
 
+Extending an existing `OR` group on a copy with `or` or `or_having` leaves
+the original query's filters unchanged.
+
 ## Inspecting SQL
 
 Use `to_sql` to render a collection as a SQL string:

@@ -121,7 +121,12 @@ Lustra::SQL.transaction do
 end
 ```
 
-`after_commit` raises if it is called outside a transaction.
+`after_commit` raises if it is called outside a transaction. Lustra runs the
+callbacks only after PostgreSQL confirms the commit.
+
+If you catch a SQL error inside a transaction, PostgreSQL can leave the
+transaction in an aborted state. If PostgreSQL rolls it back when Lustra sends
+`COMMIT`, Lustra discards the callbacks and raises `Lustra::SQL::Error`.
 
 ## Savepoint Callbacks
 
