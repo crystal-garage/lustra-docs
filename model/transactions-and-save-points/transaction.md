@@ -81,7 +81,9 @@ If the inner block calls `Lustra::SQL.rollback`, the outer transaction is rolled
 
 ## Savepoints
 
-Use `with_savepoint` when you need a nested rollback boundary.
+Use `with_savepoint` when you need a nested rollback boundary. Pass
+`connection_name: "secondary"` to use a named connection, and `sp_name: :inner`
+to set the savepoint name. Both arguments are optional and must be named.
 
 ```crystal
 Lustra::SQL.transaction do
@@ -106,6 +108,14 @@ Lustra::SQL.with_savepoint(sp_name: :before_import) do
   Lustra::SQL.rollback
 end
 ```
+
+If an exception leaves a savepoint block, Lustra rolls back to the savepoint,
+discards its commit callbacks and releases it before raising the exception
+again. Rescue the exception outside the savepoint block if the surrounding
+transaction should continue.
+
+Use `rollback` for the innermost savepoint and `rollback_transaction` for the
+whole transaction. Outside a savepoint, `rollback` rolls back the transaction.
 
 ## After Commit
 

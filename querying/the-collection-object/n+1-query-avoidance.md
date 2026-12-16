@@ -138,7 +138,7 @@ User.query.with_posts(&.published.with_tags)
 
 ## Custom Fields
 
-Some `with_*` helpers accept `fetch_columns` for related models:
+The generated `belongs_to` helper accepts `fetch_columns: true`:
 
 ```crystal
 Post.query.with_user(fetch_columns: true) do |users|
@@ -146,7 +146,8 @@ Post.query.with_user(fetch_columns: true) do |users|
 end
 ```
 
-Use this only when you need custom selected fields from the eager-loaded relation.
+Use this when you need custom selected fields from the eager-loaded parent.
+Direct `has_many` and `has_one` helpers do not take this argument.
 
 ## Caveats
 

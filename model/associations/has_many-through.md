@@ -256,4 +256,7 @@ has_many relation_name : RelationType,
 | `own_key` | Join-table column pointing to the current model. | current table singularized + `_id` |
 | `autosave` | Saves built association records when the parent is saved. | `false` |
 
+Use `own_key:` for the join table column that references the owner.
+Options `primary_key:` and `as:` apply to direct associations.
+
 The join model does not need a primary key for simple join-table usage, but it should still map the join table accurately.

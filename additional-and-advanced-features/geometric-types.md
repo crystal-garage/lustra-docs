@@ -74,9 +74,9 @@ Other helpers map to PostgreSQL geometric operators:
 
 | Helper | PostgreSQL operator |
 | --- | --- |
-| `distance_from`, `distance_to` | `<->` |
+| `distance_from` | `<->` |
 | `contains?` | `@>` |
-| `contained_by?`, `within?` | `@>` with reversed operands |
+| `contained_by?` | `@>` with reversed operands |
 | `overlaps?` | `&&` |
 | `intersects?` | `?#` |
 | `left_of?` | `<<` |
@@ -85,7 +85,7 @@ Other helpers map to PostgreSQL geometric operators:
 | `below?` | `<<|` |
 | `same_as?` | `~=` |
 
-Convenience helpers combine distance with comparisons.
+`within_distance?` includes points at the specified distance.
 
 ```crystal
 Location.query.where { coordinates.within_distance?(target, 1000.0) }

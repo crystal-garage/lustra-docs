@@ -16,7 +16,7 @@ end
 
 `save` returns `true` when the record was persisted. It returns `false` when validations fail or conflict handling skips an insert.
 
-`save!` raises `Lustra::Model::InvalidError` when validations fail or conflict handling skips an insert. It returns the model on success:
+`save!` raises `Lustra::Model::InvalidError` when validations fail, conflict handling skips an insert, or an update affects no rows. It returns the model on success:
 
 ```crystal
 user = User.new({email: "user@example.com"})
@@ -173,6 +173,19 @@ saved_users = User.import(users)
 ```
 
 Each imported model must be new. Lustra validates each model and runs save/create callbacks around the import.
+
+## Failed Writes and Rollbacks
+
+If a model update affects no rows, `save` returns `false` and keeps pending
+changes. `update_column` and `update_columns` raise
+`Lustra::SQL::RecordNotFoundError` when no row is updated. A stale record's
+`delete` and `destroy` return `false` when no row is deleted.
+
+A failed save rolls back its related writes and discards its commit callbacks.
+Inside an existing transaction, earlier work remains in place. When PostgreSQL
+confirms a rollback, Lustra restores the saved models' persistence state,
+pending changes and built associations. This also applies when a deferred
+constraint rejects the commit.
 
 ## Read-Only Models
 

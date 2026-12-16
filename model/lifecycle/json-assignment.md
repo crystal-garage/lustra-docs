@@ -63,6 +63,13 @@ Use `update_from_json!` when validation failures should raise:
 user.update_from_json!(%({"last_name":"Lovelace"}))
 ```
 
+## Mapped Column Names
+
+Use the database column name as the JSON key when a model attribute maps to a
+different name. For example, if `owner_key` maps to `OwnerKey`, pass
+`{"OwnerKey":"acct-123"}`. The key is case-sensitive. Omitted keys leave existing
+values in place.
+
 ## Nil Values
 
 Nilable columns can be assigned `null` from JSON:

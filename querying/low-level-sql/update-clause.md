@@ -64,7 +64,9 @@ Lustra::SQL.update(:users)
 
 ## From a Collection or Select Query
 
-Model collections and select builders can be converted to update queries with `to_update`. The new query reuses the source table and `WHERE` clauses.
+Model collections and select builders can be converted to update queries with `to_update`. The new query reuses the source table and `WHERE` clauses. See
+[Bulk Updates and Deletes](../../model/batchs-operations/bulk-update.md)
+for supported query clauses and model collection behavior.
 
 ```crystal
 User.query

@@ -49,6 +49,9 @@ User.query
 
 `to_delete` is available only when the source query has exactly one table in `FROM` and does not use a subquery as its table.
 
+For supported query clauses and model collection behavior, see
+[Bulk Updates and Deletes](../../model/batchs-operations/bulk-update.md).
+
 ## Returning Values
 
 Use `execute_returning` to get deleted columns as typed tuples:

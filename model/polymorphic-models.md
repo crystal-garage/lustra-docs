@@ -80,11 +80,18 @@ UserEvent.query.count
 RepositoryEvent.query.count
 ```
 
-The base query sees all rows in the shared table:
+The base query can see all types in the shared table, subject to its default scope:
 
 ```crystal
 Event.query.count
 ```
+
+Subclasses inherit the schema, connection and default scope unless they
+override them. `UserEvent.unscoped` removes the default scope and still filters
+for the requested model type.
+
+Subclasses also inherit associations. An association declared or overridden
+on a subclass applies only to that subclass and its descendants.
 
 ## Callbacks and Validations
 

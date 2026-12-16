@@ -82,6 +82,8 @@ post = Post.query.order_by(created_at: :desc).last!
 
 `last` works by reversing the current order and fetching one row. If no order is set, Lustra uses primary-key ordering.
 The temporary ordering and limit are restored before `last` returns.
+`last` also reverses explicit `NULLS FIRST` and `NULLS LAST` ordering.
+Both `first` and `last` return `nil` on a query with `limit(0)`.
 
 ## `limit` and `offset`
 

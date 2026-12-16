@@ -1,6 +1,6 @@
 # Bulk Update
 
-Use `update_all` to update every row matched by a collection without loading models.
+Use `update_all` to update rows from a collection without loading models.
 
 ```crystal
 affected = User.query
@@ -96,4 +96,20 @@ User.query
 
 ## Limitations
 
-`to_update` and `to_delete` require a query with exactly one source table. They are not meant for collections built from multiple tables or subqueries.
+Bulk writes require one source table without an alias. On a model collection
+with a single-column primary key, joins, limits and offsets constrain which rows
+are written. Use an explicit order with a unique tie-breaker when a limit or
+offset must select a specific set of rows.
+
+```crystal
+User.query.where(active: false).order_by(:id).limit(100).update_all(archived: true)
+```
+
+A plain SQL select builder cannot use joins, limits or offsets for these
+conversions because it has no model primary key. Both conversions reject
+`DISTINCT`, grouping, `HAVING`, CTEs, named windows and locking clauses with
+`Lustra::SQL::QueryBuildingError`.
+
+After `update_all`, `delete_all` or `destroy_all`, the collection can fetch
+fresh rows. For an association collection, Lustra also invalidates the
+association cache, including cached results for owners in the same eager load.

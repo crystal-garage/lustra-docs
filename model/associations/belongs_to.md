@@ -96,8 +96,10 @@ author.reload
 author.books_count # => 1
 ```
 
-The counter is incremented after child creation and decremented after child
-destroy:
+The parent and child must use the same named connection. Creating or destroying
+a child changes the parent counter. Saving a changed foreign key moves the count
+from the old parent to the new one. Optional associations also adjust the count
+when the parent is assigned or cleared:
 
 ```crystal
 book = Book.create!(title: "Second", author: author)
@@ -125,6 +127,11 @@ Or from a parent record:
 ```crystal
 author.reset_counters(Book)
 ```
+
+You can pass multiple child models to either form. Lustra uses each child's
+configured schema and combines counts for associations that share a counter.
+If child models share the same table and foreign key, Lustra counts that
+source once per counter column.
 
 Counter caches rely on model lifecycle callbacks. Direct SQL, `delete`,
 `delete_all`, and other lifecycle-bypassing operations do not update counter

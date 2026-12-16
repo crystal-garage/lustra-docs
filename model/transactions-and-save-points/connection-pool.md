@@ -20,10 +20,10 @@ connections["analytics"] = ENV["ANALYTICS_DATABASE_URL"]
 Lustra::SQL.init(connections)
 ```
 
-`add_connection` is an alias for registering another named pool.
+Use `init(name, url)` to register another named pool.
 
 ```crystal
-Lustra::SQL.add_connection("archive", ENV["ARCHIVE_DATABASE_URL"])
+Lustra::SQL.init("archive", ENV["ARCHIVE_DATABASE_URL"])
 ```
 
 ## Fiber Behavior
@@ -106,6 +106,6 @@ Nested calls keep using the connection checked out by the outer scope. They do n
 
 ## Replacing a Pool
 
-Calling `init` or `add_connection` again with the same name replaces an idle pool and closes the old pool. Replacement raises `Lustra::SQL::Error` while connections are checked out or being acquired, including from other fibers.
+Calling `init` again with the same name replaces an idle pool and closes the old pool. Replacement raises `Lustra::SQL::Error` while connections are checked out or being acquired, including from other fibers.
 
 If opening the replacement fails, the previous pool remains available. Reinitialize pools only when no work is using them. Lustra does not currently expose a public pool shutdown method.

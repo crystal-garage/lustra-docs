@@ -102,7 +102,7 @@ Terminal helpers execute the query or derive a result from it:
 | `last` / `last!` | Loads one record from the end of the ordered query. |
 | `[]` / `[]?` | Loads a record at an offset. |
 | `[](range)` | Loads a range into an array. |
-| `any?` / `empty?` | Checks whether at least one row exists. |
+| `any?` / `empty?` | Checks whether the query returns any rows, including the effects of selected columns with `DISTINCT` and an offset. |
 | `count` | Runs a count query unless the collection already has a cached result. |
 
 Helpers that temporarily add a projection, filter, ordering, limit, or offset

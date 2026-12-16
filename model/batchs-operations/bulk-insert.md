@@ -17,6 +17,8 @@ saved_users = User.import(users)
 `import` returns new persisted model instances loaded from PostgreSQL with `RETURNING *`. The original model instances are not changed.
 
 Every imported model must be new. Lustra raises if any item is already persisted.
+An empty batch returns an empty array without running an insert or calling the
+conflict handler.
 
 ```crystal
 persisted = User.create!({first_name: "already saved"})
@@ -101,7 +103,7 @@ Book.insert_all(rows, unique_by: :isbn)
 
 `unique_by` can be one column or several columns. The database must have a matching unique constraint or unique index.
 
-`record_timestamps` is reserved for API compatibility but is not supported yet. Passing a truthy value raises an error.
+Supply timestamp columns in each row or define database defaults for them.
 
 ## Upserts
 
@@ -132,7 +134,10 @@ affected = Book.upsert_all([
 ], unique_by: :isbn)
 ```
 
-By default, upsert uses `on_duplicate: :update`. Pass `on_duplicate: :skip` to keep existing rows unchanged.
+By default, `on_duplicate: :update` updates supplied columns outside the conflict target.
+Omitted columns keep their existing values on conflict. If the row only supplies
+conflict columns, Lustra skips the conflicting row. Pass `on_duplicate: :skip`
+to skip all conflicting rows.
 
 ```crystal
 Book.upsert_all(rows, unique_by: :isbn, on_duplicate: :skip)

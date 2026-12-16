@@ -105,6 +105,9 @@ end
 
 A select query with one table in `FROM` can be converted to an update or delete query. Lustra copies the table and `WHERE` clauses into the write query.
 
+For supported query clauses and model collection behavior, see
+[Bulk Updates and Deletes](../../model/batchs-operations/bulk-update.md).
+
 ```crystal
 inactive_users = Lustra::SQL.select.from(:users).where(active: false)
 

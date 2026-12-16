@@ -124,3 +124,5 @@ has_many relation_name : RelationType,
 | `foreign_key` | Column stored on the related model. | current table singularized + `_id` |
 | `primary_key` | Column on the current model matched against the foreign key. | model primary key |
 | `autosave` | Saves built child records when the parent is saved. | `false` |
+
+Pass association options by name. Use `own_key:` only with `through:`.

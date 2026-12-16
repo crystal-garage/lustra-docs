@@ -10,12 +10,12 @@ Register the default connection with one URL.
 Lustra::SQL.init(ENV["DATABASE_URL"])
 ```
 
-Register a named connection with `init(name, url)` or `add_connection`.
+Register a named connection with `init(name, url)`.
 
 ```crystal
 Lustra::SQL.init("secondary", ENV["SECONDARY_DATABASE_URL"])
 
-Lustra::SQL.add_connection("archive", ENV["ARCHIVE_DATABASE_URL"])
+Lustra::SQL.init("archive", ENV["ARCHIVE_DATABASE_URL"])
 ```
 
 You can also initialize several connections from a hash.

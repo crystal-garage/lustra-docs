@@ -44,6 +44,13 @@ after(:create, :send_welcome_email)
 
 The method must be public.
 
+For inherited callbacks, `before` runs from the base class to the subclass in
+registration order within each class. `after` runs from the subclass to the base
+class in reverse registration order within each class.
+
+Lustra runs `after(:save)` once after a successful save, inside the transaction.
+Use `Lustra::SQL.after_commit` for external actions that need a confirmed commit.
+
 ## Events
 
 Lustra supports callbacks around these events:
