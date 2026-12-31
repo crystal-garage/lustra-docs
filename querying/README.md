@@ -271,6 +271,13 @@ end
 
 `with_count` uses a correlated count subquery. When called on a joined query without an existing `GROUP BY`, Lustra groups by the base model primary key to avoid duplicate base rows.
 
+For `has_many through`, pass the association name to count distinct target
+records. Pass the join table name to count links, including repeated links
+to the same target.
+
+For a polymorphic `belongs_to`, use an association declared with
+`polymorphic_type:` for `where.associated`, `where.missing`, and `with_count`.
+
 ## 11. Eager Loading Associations
 
 Generated `with_*` helpers preload associations and avoid N+1 queries:
