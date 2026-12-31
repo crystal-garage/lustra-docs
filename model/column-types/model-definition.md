@@ -82,6 +82,20 @@ Column helpers:
 | `xxx_column.value(default)` | Returns the current value or `default` when the column is undefined. |
 | `xxx_column.change` | Returns `{old_value, new_value}` for changed columns when an old value is available. |
 
+## Boolean Predicates
+
+A `Bool` or `Bool?` column defines a predicate named after the model
+attribute. For example, `column active : Bool?` defines `active?`.
+
+```crystal
+User.new({active: true}).active?  # => true
+User.new({active: false}).active? # => false
+User.new({active: nil}).active?   # => false
+```
+
+The predicate raises if the column is unfetched, just like the regular
+getter. If the model already has a method with that name, Lustra keeps it.
+
 ## Supported Types
 
 Lustra registers converters for common PostgreSQL-backed Crystal types:
