@@ -11,7 +11,9 @@ User.query.where(first_name: "Richard")
 User.query.where({first_name: "Richard", active: true})
 ```
 
-Tuple/hash conditions also handle arrays, ranges, nil, and subqueries:
+Tuple/hash conditions also handle arrays, ranges, nil, and subqueries.
+A list such as `where(name: ["Jane", nil])` matches both Jane and SQL
+`NULL`. The corresponding `where.not` excludes both.
 
 ```crystal
 User.query.where(id: [1, 2, 3])

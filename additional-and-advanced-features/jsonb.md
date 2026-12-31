@@ -1,5 +1,8 @@
 # JSONB
 
+For a nilable `JSON::Any?` column, assign `nil` to store SQL `NULL`.
+Assign `JSON::Any.new(nil)` to store a JSON `null`.
+
 Lustra supports PostgreSQL `jsonb` columns through normal model columns and expression helpers.
 
 ```crystal

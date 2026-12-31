@@ -80,9 +80,9 @@ post = Post.query.order_by(created_at: :desc).last
 post = Post.query.order_by(created_at: :desc).last!
 ```
 
-`last` works by reversing the current order and fetching one row. If no order is set, Lustra uses primary-key ordering.
-The temporary ordering and limit are restored before `last` returns.
-`last` also reverses explicit `NULLS FIRST` and `NULLS LAST` ordering.
+`last` returns the last row within the query's limit and offset. For example,
+`Post.query.order_by(:id).limit(2).last` returns the second row if it exists.
+Lustra respects explicit `NULLS FIRST` and `NULLS LAST` ordering.
 Both `first` and `last` return `nil` on a query with `limit(0)`.
 
 ## `limit` and `offset`
@@ -115,7 +115,13 @@ post = Post.query.order_by(id: :asc)[10]  # Post or raises
 post = Post.query.order_by(id: :asc)[10]? # Post?
 ```
 
-`[]` with a range returns an array:
+Indexes and ranges are relative to the existing query's limit and offset.
+For example, `offset(1)[0]` returns the first row after the offset. Negative
+indexes raise `ArgumentError`.
+
+`[]` with a range returns an array. An inclusive range such as `0..1`
+includes both positions. Use `0...1` for only the first row. Beginless and
+endless ranges, such as `..1` and `3..`, also work.
 
 ```crystal
 posts = Post.query.order_by(id: :asc)[10..20] # Array(Post)

@@ -24,10 +24,11 @@ Lustra rejects duplicate migration IDs before it accesses the database.
 `Migration::Manager#apply_to(-1)` rolls back the highest applied ID and leaves
 pending migrations alone.
 
-When views are registered, `apply_all` applies pending migrations and recreates
-the views in a transaction on each connection. A failure rolls back the
-schema and migration history changes on that connection. Named connections
-commit independently.
+If there are no pending migrations, Lustra leaves registered views in place.
+Add a migration, which can be empty, to apply a view definition change.
+With registered views, transactional migration batches recreate the views
+inside the transaction. A failure rolls back that batch on its connection.
+Named connections commit independently.
 
 Lustra orders migrations by `uid`.
 
@@ -110,6 +111,10 @@ t.column :price, :numeric, null: false, default: "0"
 t.column :name, :string, comment: "Public display name"
 ```
 
+Migration column helpers quote column names. PostgreSQL preserves case, so
+`userId` and `userid` now refer to different names. Reserved words such as
+`order` can be used as column names.
+
 ## References And Indexes
 
 Use `references` for a foreign-key column and constraint.
@@ -152,7 +157,10 @@ change_column_default "users", "role", {from: nil, to: "'member'"}
 change_column_comment "users", "email", {from: nil, to: "Login email"}
 ```
 
-Helpers are reversible when their operation exposes enough information for `down`. For one-way changes, use explicit direction blocks.
+Lustra reverses reversible helpers outside explicit direction blocks. Inside
+`dir.up` and `dir.down`, it runs operations in the order you wrote them and
+uses each operation as written. For example, `add_column` inside `dir.down`
+adds the column during rollback.
 
 ## Direction Blocks
 
@@ -200,4 +208,16 @@ def change(dir)
 end
 ```
 
-Put raw SQL inside direction blocks unless the same statement is valid for both directions.
+Put `execute` and `drop_constraint` inside explicit direction blocks.
+Outside these blocks, they make the migration irreversible. Rollback raises
+`Lustra::Migration::IrreversibleMigration` instead of repeating the operation.
+
+## Transactions and Migration Locks
+
+Migrations normally run inside transactions. For operations such as
+`CREATE INDEX CONCURRENTLY`, declare `disable_ddl_transaction!` in the
+migration. If a nontransactional migration fails, earlier statements in
+that migration can remain applied.
+
+Lustra uses a PostgreSQL advisory lock on the default connection. A competing
+migration runner raises `Lustra::Migration::ConcurrentMigrationError`.

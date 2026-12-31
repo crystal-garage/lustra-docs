@@ -144,6 +144,12 @@ Lustra::SQL
 Prefer model collections when the result is a set of model records. Prefer
 `Lustra::SQL` when the result is a custom row shape.
 
+## Database Errors
+
+The message of `Lustra::SQL::Error` omits the SQL text. Inspect `error.sql`
+when you need the statement. That property and debug logs can contain
+query values.
+
 ## Raw Fragments
 
 `Lustra::SQL.raw` creates an SQL fragment with escaped values. It supports positional placeholders and named placeholders.
@@ -166,7 +172,14 @@ Lustra::SQL.sanitize("l'hotel")
 # => 'l''hotel'
 ```
 
-Plain string conditions are inserted as SQL. Use them only for trusted SQL.
+Positional placeholders require the same number of values as placeholders.
+Named placeholders cannot start with a digit. Use a backslash before a colon
+to treat it as literal text. Without values, `raw` leaves the fragment as
+written, including PostgreSQL operators such as `?`.
+
+Lustra groups each raw condition with parentheses. An `OR` within that
+condition stays grouped when you add another filter. Use plain string
+conditions only for trusted SQL.
 
 ```crystal
 Lustra::SQL.select.from(:users).where("deleted_at IS NULL")
