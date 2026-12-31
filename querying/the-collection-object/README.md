@@ -2,7 +2,8 @@
 
 Each model has a generated collection class, such as `User::Collection`.
 
-Create a collection with `query`:
+`Lustra::Model::CollectionBase(T)` is abstract. Use the model's `query`
+method to create its collection:
 
 ```crystal
 users = User.query

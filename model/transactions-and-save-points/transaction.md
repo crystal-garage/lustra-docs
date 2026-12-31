@@ -134,6 +134,10 @@ end
 `after_commit` raises if it is called outside a transaction. Lustra runs the
 callbacks only after PostgreSQL confirms the commit.
 
+If an `after_commit` callback raises, Lustra runs the remaining callbacks
+in registration order, then raises the first error. The database changes
+have already committed.
+
 If you catch a SQL error inside a transaction, PostgreSQL can leave the
 transaction in an aborted state. If PostgreSQL rolls it back when Lustra sends
 `COMMIT`, Lustra discards the callbacks and raises `Lustra::SQL::Error`.

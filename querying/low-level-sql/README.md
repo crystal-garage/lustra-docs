@@ -150,6 +150,9 @@ The message of `Lustra::SQL::Error` omits the SQL text. Inspect `error.sql`
 when you need the statement. That property and debug logs can contain
 query values.
 
+The debug log shows longer query durations in minutes and seconds.
+For example, a 90-second query appears as `01mn30s`.
+
 ## Raw Fragments
 
 `Lustra::SQL.raw` creates an SQL fragment with escaped values. It supports positional placeholders and named placeholders.
