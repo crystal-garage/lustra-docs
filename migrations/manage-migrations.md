@@ -20,6 +20,15 @@ Each migration runs inside a transaction. Lustra stores applied migration ids in
 
 ## Migration Ids
 
+Lustra rejects duplicate migration IDs before it accesses the database.
+`Migration::Manager#apply_to(-1)` rolls back the highest applied ID and leaves
+pending migrations alone.
+
+When views are registered, `apply_all` applies pending migrations and recreates
+the views in a transaction on each connection. A failure rolls back the
+schema and migration history changes on that connection. Named connections
+commit independently.
+
 Lustra orders migrations by `uid`.
 
 By default, the `uid` is discovered from the trailing number in the class name:

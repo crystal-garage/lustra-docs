@@ -30,6 +30,20 @@ affected = Lustra::SQL.update(:users)
 
 `Lustra::SQL.execute(sql)` can run a raw SQL string directly. Prefer the query builders or parameterized raw fragments when user-provided values are involved.
 
+## PostgreSQL Notifications
+
+Use `Lustra::SQL.notify` to send a notification to sessions listening on a
+PostgreSQL channel. The payload is optional and defaults to an empty string.
+
+```crystal
+Lustra::SQL.notify(:messages, "42 created")
+```
+
+Pass `connection: "secondary"` to send it on a named connection. In a
+transaction, PostgreSQL delivers the notification on commit and discards it
+on rollback. Keep the payload under 8,000 bytes. To receive notifications,
+use crystal-pg's `PG.connect_listen`.
+
 ## Query Plans
 
 Use `explain` to inspect PostgreSQL's plan for a query.

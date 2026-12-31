@@ -51,6 +51,9 @@ Supplier.query.with_account.each do |supplier|
 end
 ```
 
+When the child has a matching `belongs_to`, it can reuse the parent instance when Lustra loads it through `has_one`. See
+[Reuse the Parent Instance](has_many.md#reuse-the-parent-instance).
+
 ## Options
 
 ```crystal

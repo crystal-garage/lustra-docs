@@ -80,9 +80,10 @@ booking.set({"availability" => "[\"2026-12-01 09:00:00\",\"2026-12-01 17:00:00\"
 booking.save!
 ```
 
-Direct setters and keyword `set`, `update`, and `update!` calls require the
-declared type, so pass a `PG::Range(Time)` or `nil`. For native ranges or strings,
-use construction, hash-based `set` followed by `save!`, or a direct column update.
+Direct attribute setters require the declared type, such as `PG::Range(Time)?`.
+Model construction, `set`, `update`, and `update!` run the converter for
+declared columns, so keyword updates can also accept native ranges or strings.
+
 Direct column updates skip validations, callbacks, and automatic timestamp updates.
 
 PostgreSQL canonicalizes integer ranges. For example, `[1,10]` is returned as

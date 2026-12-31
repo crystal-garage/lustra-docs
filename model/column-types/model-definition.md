@@ -75,6 +75,7 @@ Column helpers:
 | `xxx_column.name` | Returns the database column name. |
 | `xxx_column.old_value` | Returns the previous value tracked by the column. |
 | `xxx_column.revert` | Restores the previous value when one is available. |
+| `xxx_column.dirty!` | Marks the column as changed, even if its value is the same. |
 | `xxx_column.clear` | Marks the column as undefined/unfetched. |
 | `xxx_column.defined?` | Returns whether the column currently has a value. |
 | `xxx_column.value` | Returns the value or raises if the column is undefined. |

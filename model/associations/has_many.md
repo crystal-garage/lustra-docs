@@ -46,6 +46,19 @@ author.books
   end
 ```
 
+## Reuse the Parent Instance
+
+When Lustra loads a child through a direct `has_many`, it can reuse the
+parent instance for the matching `belongs_to`.
+
+```crystal
+book = author.books.first!
+book.author.same?(author) # => true
+```
+
+This avoids a query for the parent. A matching `belongs_to` with `touch:`
+loads its own parent instance.
+
 ## Adding Records
 
 You can append a record to a `has_many` relation:

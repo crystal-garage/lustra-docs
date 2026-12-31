@@ -108,6 +108,32 @@ user.email = "new@example.com"
 user.modified? # => true
 ```
 
+`new` and `build` mark supplied attributes as changed. For those attributes,
+`changes` reports `nil` as the old value. Loading a persisted model starts
+with no pending changes. Assigning the current value does not mark the
+column as changed. For a custom converter type, `changes` reports the values
+in their database form.
+
+## Changes from the Last Save
+
+Use `saved_changes` to read what the last successful save wrote. It maps database
+column names to tuples of old and new values. It is available in after callbacks.
+
+```crystal
+user = User.find!(1)
+old_email = user.email
+user.email = "new@example.com"
+user.save!
+
+user.saved_changes["email"]             # => {old_email, "new@example.com"}
+user.saved_change_to_attribute?(:email) # => true
+user.saved_changes?                     # => true
+```
+
+After an insert, `saved_changes` includes supplied columns and the primary key.
+Other database defaults are omitted. A save without changes or a reload
+clears the result.
+
 ## Direct Updates and Dirty Tracking
 
 `update_column` and `update_columns` apply the column's converter before writing to PostgreSQL. For example, a `JSON::Any` column accepts a Crystal hash without manual serialization:
@@ -179,7 +205,10 @@ Each imported model must be new. Lustra validates each model and runs save/creat
 If a model update affects no rows, `save` returns `false` and keeps pending
 changes. `update_column` and `update_columns` raise
 `Lustra::SQL::RecordNotFoundError` when no row is updated. A stale record's
-`delete` and `destroy` return `false` when no row is deleted.
+`delete` and `destroy` return `false` when no row is deleted. A failed
+`destroy` rolls back writes made by its callbacks. If a transaction or
+savepoint rolls back a successful `delete` or `destroy`, Lustra restores
+the model's persisted state and pending changes.
 
 A failed save rolls back its related writes and discards its commit callbacks.
 Inside an existing transaction, earlier work remains in place. When PostgreSQL

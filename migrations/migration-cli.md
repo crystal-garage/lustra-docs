@@ -114,6 +114,23 @@ Pass a number to roll back more than one migration.
 lustra migrate rollback 3
 ```
 
+If no migrations are applied, `rollback` does nothing. A count greater than or
+equal to the number of applied migrations rolls them all back.
+
+## Dump and Load the Database Structure
+
+Use `db dump` to export the PostgreSQL schema and applied migration history.
+The dump excludes application rows. Use `db load` to restore the SQL file
+into an empty database. Both commands use the default configured connection.
+
+```bash
+lustra db dump
+lustra db load
+```
+
+The default file is `src/db/structure.sql`. Pass `--file` or `-f` to set
+another path. Put `pg_dump` on `PATH` for dump and `psql` for load.
+
 ## Seeds
 
 Use `seed` to run registered seed data.
