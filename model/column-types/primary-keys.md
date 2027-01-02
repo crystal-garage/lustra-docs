@@ -20,6 +20,26 @@ end
 
 Use `presence: false` for database-generated values such as `serial` and `bigserial`.
 
+## Mapping a Primary Key
+
+Use `column_name:` when the Crystal attribute and the PostgreSQL primary key
+column have different names.
+
+```crystal
+class Owner
+  include Lustra::Model
+
+  column key : Int32, primary: true, column_name: "OwnerKey"
+  column name : String
+end
+
+owner = Owner.find!(1)
+owner.key # => 1
+```
+
+Use `owner.key` in Crystal. Lustra uses `"OwnerKey"` in PostgreSQL for
+lookups, updates, deletes, default ordering, and association queries.
+
 ## `primary_key` Helper
 
 Lustra also provides a `primary_key` helper:

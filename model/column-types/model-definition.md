@@ -82,6 +82,14 @@ Column helpers:
 | `xxx_column.value(default)` | Returns the current value or `default` when the column is undefined. |
 | `xxx_column.change` | Returns `{old_value, new_value}` for changed columns when an old value is available. |
 
+## Clearing Dirty Flags
+
+`model.clear_change_flags` marks all columns as unchanged. It keeps their
+current values in memory and uses them as the baseline for future changes.
+It writes nothing to PostgreSQL. Lustra tracks the
+[saved primary key](../lifecycle/persistence.md#changing-a-primary-key)
+separately from `old_value`.
+
 ## Boolean Predicates
 
 A `Bool` or `Bool?` column defines a predicate named after the model

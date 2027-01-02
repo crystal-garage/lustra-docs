@@ -161,6 +161,40 @@ user.save! # persists the pending email change
 
 The non-bang `increment` and `decrement` methods only change the current in-memory value; call `save!` to persist it.
 
+## Changing a Primary Key
+
+Lustra uses the last saved primary key to locate a row for updates, deletes,
+and reloads. If you change the key and save the record, subsequent operations
+use the new key.
+
+```crystal
+user = User.find!(1)
+user.id = 10 # Assume ID 10 is available.
+user.save!
+
+User.find(1)      # => nil
+User.find!(10).id # => 10
+```
+
+If another row already has ID 10, `save!` raises `Lustra::SQL::Error` and
+both rows keep their original values. If a transaction or savepoint rolls
+back a key change, Lustra restores the previous saved key. This also applies
+to key changes made with `update_column` or `update_columns`.
+
+An unsaved key change in an `after(:update)` callback affects only the
+in-memory value. Clearing dirty flags also leaves the saved key intact.
+
+```crystal
+user = User.find!(1)
+user.id = 2
+user.clear_change_flags
+user.changed? # => false
+user.id       # => 2
+
+user.reload
+user.id # => 1
+```
+
 ## Reload
 
 `reload` fetches the current database row by primary key, replaces the model values, clears cached association data, and marks the model as persisted:
